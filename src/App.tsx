@@ -51,14 +51,6 @@ export default function App() {
     scrollTop();
   };
 
-  const exploreTopic = (topicId: string) => {
-    setLibraryTopic(topicId);
-    setReadingPubId(null);
-    setActiveView('research');
-    setMountKey((k) => k + 1);
-    scrollTop();
-  };
-
   const openEditorialForPub = (pub: Publication | null) => {
     setEditingPub(pub);
     setReadingPubId(null);
@@ -100,7 +92,7 @@ export default function App() {
     : [];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F6F2] text-[#0F1C2A]">
+    <div className="min-h-screen flex flex-col bg-white text-[#111C24]">
       <Header
         activeView={activeView}
         onNavigate={navigate}
@@ -116,11 +108,7 @@ export default function App() {
             macroSeries={store.macroSeries}
             srbSeries={store.srbSeries}
             onOpenPublication={openPublication}
-            onExploreTopic={exploreTopic}
-            onGoToResearch={() => navigate('research')}
-            onGoToIndicators={() => navigate('indicators')}
-            onGoToPolicy={() => navigate('policy')}
-            onGoToEvents={() => navigate('events')}
+            onNavigate={navigate}
             onSubscribe={handleSubscribe}
           />
         )}
@@ -170,7 +158,7 @@ export default function App() {
           />
         )}
 
-        {activeView === 'about' && <AboutView />}
+        {activeView === 'about' && <AboutView onNavigate={navigate} />}
 
         {activeView === 'editorial' && (
           <EditorialDesk

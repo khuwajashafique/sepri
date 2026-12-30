@@ -9,11 +9,11 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS: { id: AppView; label: string }[] = [
+  { id: 'about', label: 'About Us' },
   { id: 'research', label: 'Research' },
-  { id: 'indicators', label: 'Indicators' },
-  { id: 'policy', label: 'Policy Agenda' },
-  { id: 'events', label: 'Events' },
-  { id: 'about', label: 'About' },
+  { id: 'indicators', label: 'Analytics' },
+  { id: 'policy', label: 'Advisory' },
+  { id: 'events', label: 'Learning Hub' },
 ];
 
 export default function Header({ activeView, onNavigate, onOpenEditorial }: HeaderProps) {
@@ -25,22 +25,21 @@ export default function Header({ activeView, onNavigate, onOpenEditorial }: Head
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E0DDD5]">
-      <div className="h-[3px] w-full bg-[#0B1F33]" />
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
-        {/* Zone 1: Single-line authoritative brand wordmark */}
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E5E1]">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-4 lg:gap-8">
+        {/* Zone 1: Clean single-line brand lockup */}
         <button
           type="button"
           onClick={() => handleSelect('home')}
-          className="font-serif text-[1.02rem] sm:text-[1.125rem] lg:text-[1.22rem] font-semibold tracking-tight text-[#0B1F33] whitespace-nowrap shrink-0 hover:opacity-80 transition-opacity"
+          className="font-serif text-[0.9rem] sm:text-[1.02rem] lg:text-[1.15rem] font-semibold tracking-tight text-[#111C24] whitespace-nowrap shrink-0 hover:text-[#0E5A52] transition-colors"
         >
-          Sindh Economic Policy Institute
+          Sindh Economic Policy Research Institute
         </button>
 
-        {/* Zone 2: 5 concise navigation links */}
+        {/* Zone 2: 5 concise single-line CERP-inspired links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center md:gap-5 lg:gap-7 text-[0.84375rem] lg:text-[0.875rem] font-medium text-[#3B4B5C]"
+          className="hidden md:flex items-center md:gap-4 lg:gap-7 text-[0.84375rem] lg:text-[0.875rem] font-medium text-[#37454F]"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeView === item.id;
@@ -51,8 +50,8 @@ export default function Header({ activeView, onNavigate, onOpenEditorial }: Head
                 onClick={() => handleSelect(item.id)}
                 className={`py-1.5 whitespace-nowrap shrink-0 transition-colors border-b-2 ${
                   isActive
-                    ? 'text-[#0B1F33] border-[#0D736B] font-semibold'
-                    : 'border-transparent hover:text-[#0B1F33] hover:border-[#C5C0B6]'
+                    ? 'text-[#0E5A52] border-[#0E5A52] font-semibold'
+                    : 'border-transparent hover:text-[#0E5A52] hover:border-[#C9CFC9]'
                 }`}
               >
                 {item.label}
@@ -69,7 +68,7 @@ export default function Header({ activeView, onNavigate, onOpenEditorial }: Head
               onOpenEditorial();
               setMobileOpen(false);
             }}
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-[0.8125rem] font-medium text-white bg-[#0B1F33] hover:bg-[#14304D] transition-colors whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-[0.8125rem] font-semibold text-white bg-[#0E5A52] hover:bg-[#09423C] transition-colors whitespace-nowrap shrink-0"
           >
             Editorial Desk
           </button>
@@ -79,25 +78,25 @@ export default function Header({ activeView, onNavigate, onOpenEditorial }: Head
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 text-[#0B1F33] border border-[#E0DDD5] bg-white hover:bg-[#F7F6F2] transition-colors"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 text-[#111C24] border border-[#E2E5E1] bg-white hover:bg-[#F5F6F4] transition-colors"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-[#E0DDD5] bg-white px-5 py-4 shadow-lg">
-          <nav aria-label="Mobile Navigation" className="flex flex-col divide-y divide-[#EFEDE7]">
+        <div className="md:hidden border-t border-[#E2E5E1] bg-white px-5 py-4 shadow-md">
+          <nav aria-label="Mobile Navigation" className="flex flex-col divide-y divide-[#EAECE8]">
             <button
               type="button"
               onClick={() => handleSelect('home')}
               className={`py-3 text-left text-[0.9375rem] font-medium ${
-                activeView === 'home' ? 'text-[#0D736B] font-semibold' : 'text-[#334354]'
+                activeView === 'home' ? 'text-[#0E5A52] font-semibold' : 'text-[#37454F]'
               }`}
             >
-              Overview
+              Home
             </button>
             {NAV_ITEMS.map((item) => {
               const isActive = activeView === item.id;
@@ -107,7 +106,7 @@ export default function Header({ activeView, onNavigate, onOpenEditorial }: Head
                   type="button"
                   onClick={() => handleSelect(item.id)}
                   className={`py-3 text-left text-[0.9375rem] font-medium ${
-                    isActive ? 'text-[#0D736B] font-semibold' : 'text-[#334354]'
+                    isActive ? 'text-[#0E5A52] font-semibold' : 'text-[#37454F]'
                   }`}
                 >
                   {item.label}
@@ -121,7 +120,7 @@ export default function Header({ activeView, onNavigate, onOpenEditorial }: Head
               onOpenEditorial();
               setMobileOpen(false);
             }}
-            className="mt-4 w-full py-2.5 text-center text-[0.875rem] font-medium text-white bg-[#0B1F33] hover:bg-[#14304D] transition-colors"
+            className="mt-4 w-full py-2.5 text-center text-[0.875rem] font-semibold text-white bg-[#0E5A52] hover:bg-[#09423C] transition-colors"
           >
             Editorial Desk
           </button>

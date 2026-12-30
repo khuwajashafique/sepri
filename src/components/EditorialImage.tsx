@@ -16,7 +16,7 @@ export default function EditorialImage({ src, alt, title, className = '' }: Edit
         className={`flex flex-col justify-end p-6 bg-gradient-to-br from-[#16324F] via-[#1C405B] to-[#0F766E] text-white ${className}`}
       >
         <p className="font-mono text-[0.7rem] tracking-wide text-white/75 mb-1">
-          Sindh Economic Policy Institute
+          Sindh Economic Policy Research Institute
         </p>
         <p className="font-serif text-[1.05rem] leading-snug text-white line-clamp-3">
           {title || alt}

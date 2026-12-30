@@ -310,7 +310,7 @@ export const INITIAL_EVENTS: ThinkTankEvent[] = [
     format: 'Research Seminar',
     date: '2026-11-12',
     timeLabel: '15:00 – 16:30 PKT',
-    location: 'Karachi · SEPI Library Room',
+    location: 'Karachi · SEPRI Library Room',
     summary:
       'Review of district-level literacy gaps, teacher-attendance reforms, and conditional secondary-school stipends for girls across interior districts.',
     speakers: ['Dr. Mehwish Abbasi'],
@@ -322,7 +322,7 @@ export const INITIAL_EVENTS: ThinkTankEvent[] = [
 export const INITIAL_PUBLICATIONS: Publication[] = [
   {
     id: 'pub-001',
-    refCode: 'SEPI-RR-2026-01',
+    refCode: 'SEPRI-RR-2026-01',
     title: 'From Stabilization to Productivity: A Coastal Growth Compact for Sindh and Pakistan',
     subtitle:
       'Translating FY2025–26 macroeconomic calm into durable export competitiveness, port efficiency, and urban fiscal autonomy.',
@@ -402,7 +402,7 @@ A bright spot in Pakistan's fiscal landscape is the **Sindh Revenue Board (SRB)*
   },
   {
     id: 'pub-002',
-    refCode: 'SEPI-PB-2026-04',
+    refCode: 'SEPRI-PB-2026-04',
     title: 'Digitizing Agricultural Income Tax and Canal Water Pricing in Interior Sindh',
     subtitle:
       'Building equitable provincial revenue while funding climate-resilient irrigation for cotton, rice, and wheat smallholders.',
@@ -456,7 +456,7 @@ To make AIT politically durable and fiscally meaningful, policymakers should ado
   },
   {
     id: 'pub-003',
-    refCode: 'SEPI-PB-2026-03',
+    refCode: 'SEPRI-PB-2026-03',
     title: 'Karachi’s Services Export Frontier: Unlocking USD 6B in Digital & Fintech Revenue',
     subtitle:
       'Regulatory predictability, banking rails, and urban mobility reforms to turn Pakistan’s financial capital into a regional tech hub.',
@@ -508,7 +508,7 @@ To make AIT politically durable and fiscally meaningful, policymakers should ado
   },
   {
     id: 'pub-004',
-    refCode: 'SEPI-WP-2026-02',
+    refCode: 'SEPRI-WP-2026-02',
     title: 'Grid Wheeling and the Jhimpir Corridor: Cutting Industrial Energy Costs in Sindh',
     subtitle:
       'Leveraging Sindh’s renewable wind-solar endowments via competitive open-access power contracts.',
@@ -558,7 +558,7 @@ Under emerging European Carbon Border Adjustment Mechanism (CBAM) standards, ver
   },
   {
     id: 'pub-005',
-    refCode: 'SEPI-PB-2026-02',
+    refCode: 'SEPRI-PB-2026-02',
     title: 'Transit-Oriented Mobility as Industrial Policy in Metropolitan Karachi',
     subtitle:
       'Quantifying productivity dividends from integrated BRT trunk lines, electric feeders, and safe urban commuting.',
@@ -601,7 +601,7 @@ Rather than expanding single-occupancy highway lanes, reallocating urban capital
   },
   {
     id: 'pub-006',
-    refCode: 'SEPI-DN-2026-01',
+    refCode: 'SEPRI-DN-2026-01',
     title: 'Bridging the 34-Point Literacy Divide: District Prioritization in Interior Sindh',
     subtitle:
       'A quantitative review of urban–rural and gender educational disparities from the 2023 Census and PSLM series.',

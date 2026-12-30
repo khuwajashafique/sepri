@@ -1,12 +1,15 @@
 import { INITIAL_STORE } from '../data/seedData';
 import { InstituteStore, Publication } from '../types/thinktank';
 
-const STORAGE_KEY = 'sepi_institute_store_v2';
+const STORAGE_KEY = 'sepri_institute_store_v1';
+const LEGACY_STORAGE_KEY = 'sepi_institute_store_v2';
 
 export function loadStore(): InstituteStore {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw =
+      window.localStorage.getItem(STORAGE_KEY) || window.localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!raw) return INITIAL_STORE;
+    const isLegacy = !window.localStorage.getItem(STORAGE_KEY);
     const parsed = JSON.parse(raw) as Partial<InstituteStore>;
     if (
       !Array.isArray(parsed.publications) ||
@@ -16,10 +19,24 @@ export function loadStore(): InstituteStore {
     ) {
       return INITIAL_STORE;
     }
+    const publications = isLegacy
+      ? parsed.publications.map((p) => ({
+          ...p,
+          refCode: p.refCode.replace(/^SEPI-/, 'SEPRI-'),
+        }))
+      : parsed.publications;
+    const events = Array.isArray(parsed.events)
+      ? isLegacy
+        ? parsed.events.map((e) => ({
+            ...e,
+            location: e.location.replace(/\bSEPI\b/g, 'SEPRI'),
+          }))
+        : parsed.events
+      : INITIAL_STORE.events;
     return {
-      publications: parsed.publications,
+      publications,
       policies: parsed.policies,
-      events: Array.isArray(parsed.events) ? parsed.events : INITIAL_STORE.events,
+      events,
       macroSeries: parsed.macroSeries,
       srbSeries: parsed.srbSeries,
       rsvpedEventIds: Array.isArray(parsed.rsvpedEventIds) ? parsed.rsvpedEventIds : [],
@@ -94,5 +111,5 @@ export function formatDateShort(dateStr: string): { month: string; day: string; 
 
 export function formatCitation(pub: Publication): string {
   const year = pub.publishedDate.slice(0, 4) || '2026';
-  return `${pub.author} (${year}). "${pub.title}." ${pub.type}, ${pub.refCode}. Sindh Economic Policy Institute.`;
+  return `${pub.author} (${year}). "${pub.title}." ${pub.type}, ${pub.refCode}. Sindh Economic Policy Research Institute.`;
 }

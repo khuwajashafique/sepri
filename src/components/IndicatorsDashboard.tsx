@@ -31,12 +31,12 @@ interface IndicatorsDashboardProps {
 type DomainTab = 'macro' | 'external' | 'fiscal' | 'structure';
 
 const C = {
-  navy: '#0B1F33',
-  teal: '#0D736B',
+  navy: '#111C24',
+  teal: '#0E5A52',
   amber: '#B86B11',
   crimson: '#A62626',
   slate: '#5A6775',
-  grid: '#E0DDD5',
+  grid: '#E2E5E1',
 };
 
 export default function IndicatorsDashboard({ macroSeries, srbSeries }: IndicatorsDashboardProps) {
@@ -54,7 +54,7 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
 
   const handleExportMacro = () => {
     downloadCsvFile(
-      'sepi-pakistan-macro-indicators.csv',
+      'sepri-pakistan-macro-indicators.csv',
       ['FY', 'GDP Growth (%)', 'CPI Inflation (%)', 'Policy Rate (%)', 'Remittances ($B)', 'Goods Exports ($B)', 'Current Account ($B)', 'Status'],
       macroSeries.map((r) => [r.fy, r.gdpGrowth, r.cpiInflation, r.policyRateEnd, r.remittancesUsdB, r.goodsExportsUsdB, r.currentAccountUsdB, r.dataStatus])
     );
@@ -62,7 +62,7 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
 
   const handleExportSrb = () => {
     downloadCsvFile(
-      'sepi-sindh-srb-revenue.csv',
+      'sepri-sindh-srb-revenue.csv',
       ['FY', 'Collection (PKR B)', 'YoY Growth (%)', 'Note'],
       srbSeries.map((r) => [r.fy, r.srbCollectionPkrB, r.yoyGrowthPct ?? '', r.note])
     );
@@ -71,9 +71,9 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
   return (
     <div>
       {/* Navy Masthead */}
-      <section className="bg-[#0B1F33] text-white py-12 sm:py-14">
+      <section className="bg-[#0E5A52] text-white py-12 sm:py-14">
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-          <p className="text-[0.8125rem] font-medium text-[#7AD5CD] mb-2">
+          <p className="text-[0.8125rem] font-medium text-[#8FE0D6] mb-2">
             Quantitative Monitoring
           </p>
           <h1 className="font-serif text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-tight text-white">
@@ -91,7 +91,7 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
               <p className="mt-1.5 font-mono text-[1.9rem] font-semibold text-white tabular-nums">
                 {latest ? `${latest.gdpGrowth.toFixed(1)}%` : '—'}
               </p>
-              <p className="mt-1 text-[0.75rem] text-[#7AD5CD] tabular-nums">
+              <p className="mt-1 text-[0.75rem] text-[#8FE0D6] tabular-nums">
                 {latest && prev ? `${latest.gdpGrowth - prev.gdpGrowth >= 0 ? '+' : ''}${(latest.gdpGrowth - prev.gdpGrowth).toFixed(1)} pp vs ${prev.fy}` : ''}
               </p>
             </div>
@@ -111,10 +111,10 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
             </div>
             <div className="p-5 sm:p-6 border-l border-white/15 lg:border-l-0">
               <p className="text-[0.78125rem] text-white/65">SRB Tax Revenue ({latestSrb?.fy})</p>
-              <p className="mt-1.5 font-mono text-[1.9rem] font-semibold text-[#7AD5CD] tabular-nums">
+              <p className="mt-1.5 font-mono text-[1.9rem] font-semibold text-[#8FE0D6] tabular-nums">
                 {latestSrb ? `Rs ${latestSrb.srbCollectionPkrB.toFixed(1)}B` : '—'}
               </p>
-              <p className="mt-1 text-[0.75rem] text-[#7AD5CD] tabular-nums">
+              <p className="mt-1 text-[0.75rem] text-[#8FE0D6] tabular-nums">
                 {latestSrb?.yoyGrowthPct !== null && latestSrb?.yoyGrowthPct !== undefined ? `+${latestSrb.yoyGrowthPct.toFixed(1)}% YoY` : ''}
               </p>
             </div>
@@ -128,7 +128,7 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
           <div
             role="tablist"
             aria-label="Indicator domain tabs"
-            className="flex flex-wrap items-center gap-1 p-1 bg-[#EFEDE7] border border-[#E0DDD5] w-fit"
+            className="flex flex-wrap items-center gap-1 p-1 bg-[#EEF2F1] border border-[#E2E5E1] w-fit"
           >
             {(
               [
@@ -146,8 +146,8 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
                 onClick={() => setDomain(t.id)}
                 className={`px-3.5 py-2 text-[0.8125rem] font-medium whitespace-nowrap shrink-0 transition-colors ${
                   domain === t.id
-                    ? 'bg-white text-[#0B1F33] border border-[#E0DDD5]'
-                    : 'text-[#5A6775] hover:text-[#0B1F33] border border-transparent'
+                    ? 'bg-white text-[#111C24] border border-[#E2E5E1]'
+                    : 'text-[#5A6775] hover:text-[#111C24] border border-transparent'
                 }`}
               >
                 {t.label}
@@ -156,12 +156,12 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
           </div>
 
           {(domain === 'macro' || domain === 'external') && (
-            <div className="flex items-center gap-1 p-1 bg-[#EFEDE7] border border-[#E0DDD5] w-fit">
+            <div className="flex items-center gap-1 p-1 bg-[#EEF2F1] border border-[#E2E5E1] w-fit">
               <button
                 type="button"
                 onClick={() => setRecentOnly(false)}
                 className={`px-3 py-1.5 text-[0.78125rem] font-medium whitespace-nowrap ${
-                  !recentOnly ? 'bg-white text-[#0B1F33] border border-[#E0DDD5]' : 'text-[#5A6775]'
+                  !recentOnly ? 'bg-white text-[#111C24] border border-[#E2E5E1]' : 'text-[#5A6775]'
                 }`}
               >
                 FY19–FY26
@@ -170,7 +170,7 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
                 type="button"
                 onClick={() => setRecentOnly(true)}
                 className={`px-3 py-1.5 text-[0.78125rem] font-medium whitespace-nowrap ${
-                  recentOnly ? 'bg-white text-[#0B1F33] border border-[#E0DDD5]' : 'text-[#5A6775]'
+                  recentOnly ? 'bg-white text-[#111C24] border border-[#E2E5E1]' : 'text-[#5A6775]'
                 }`}
               >
                 FY23–FY26
@@ -183,8 +183,8 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
         {domain === 'macro' && (
           <div className="space-y-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
-              <section className="lg:col-span-7 bg-white border border-[#E0DDD5] p-6 sm:p-7">
-                <h2 className="font-serif text-[1.4rem] font-semibold text-[#0B1F33]">
+              <section className="lg:col-span-7 bg-white border border-[#E2E5E1] p-6 sm:p-7">
+                <h2 className="font-serif text-[1.4rem] font-semibold text-[#111C24]">
                   Real GDP Growth vs. Annual CPI Inflation
                 </h2>
                 <p className="text-[0.84375rem] text-[#5A6775] mt-1 mb-5">
@@ -196,7 +196,7 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
                       <CartesianGrid stroke={C.grid} strokeDasharray="3 3" vertical={false} />
                       <XAxis dataKey="fy" tick={{ fill: C.slate, fontSize: 11, fontFamily: 'IBM Plex Mono' }} axisLine={{ stroke: C.grid }} tickLine={false} />
                       <YAxis tick={{ fill: C.slate, fontSize: 11, fontFamily: 'IBM Plex Mono' }} axisLine={false} tickLine={false} unit="%" />
-                      <Tooltip contentStyle={{ backgroundColor: '#fff', border: '1px solid #C5C0B6', borderRadius: 0, fontSize: '12px' }} />
+                      <Tooltip contentStyle={{ backgroundColor: '#fff', border: '1px solid #C9CECA', borderRadius: 0, fontSize: '12px' }} />
                       <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }} />
                       <ReferenceLine y={0} stroke={C.navy} />
                       <Bar dataKey="gdpGrowth" name="Real GDP Growth (%)" fill={C.navy} maxBarSize={38} />
@@ -204,13 +204,13 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
                     </ComposedChart>
                   </ResponsiveContainer>
                 </div>
-                <p className="mt-4 pt-3 border-t border-[#E0DDD5] text-[0.75rem] text-[#5A6775]">
+                <p className="mt-4 pt-3 border-t border-[#E2E5E1] text-[0.75rem] text-[#5A6775]">
                   Sources: PBS, Pakistan Economic Survey, World Bank. FY25 provisional; FY26 estimates.
                 </p>
               </section>
 
-              <section className="lg:col-span-5 bg-white border border-[#E0DDD5] p-6 sm:p-7">
-                <h2 className="font-serif text-[1.4rem] font-semibold text-[#0B1F33]">
+              <section className="lg:col-span-5 bg-white border border-[#E2E5E1] p-6 sm:p-7">
+                <h2 className="font-serif text-[1.4rem] font-semibold text-[#111C24]">
                   SBP Policy Rate Trajectory
                 </h2>
                 <p className="text-[0.84375rem] text-[#5A6775] mt-1 mb-5">
@@ -222,26 +222,26 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
                       <CartesianGrid stroke={C.grid} strokeDasharray="3 3" vertical={false} />
                       <XAxis dataKey="fy" tick={{ fill: C.slate, fontSize: 11, fontFamily: 'IBM Plex Mono' }} axisLine={{ stroke: C.grid }} tickLine={false} />
                       <YAxis domain={[0, 26]} tick={{ fill: C.slate, fontSize: 11, fontFamily: 'IBM Plex Mono' }} axisLine={false} tickLine={false} unit="%" />
-                      <Tooltip contentStyle={{ backgroundColor: '#fff', border: '1px solid #C5C0B6', borderRadius: 0, fontSize: '12px' }} />
+                      <Tooltip contentStyle={{ backgroundColor: '#fff', border: '1px solid #C9CECA', borderRadius: 0, fontSize: '12px' }} />
                       <Line type="monotone" dataKey="policyRateEnd" name="Policy Rate (%)" stroke={C.amber} strokeWidth={3} dot={{ r: 4.5, fill: C.amber }} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
-                <p className="mt-4 pt-3 border-t border-[#E0DDD5] text-[0.75rem] text-[#5A6775]">
+                <p className="mt-4 pt-3 border-t border-[#E2E5E1] text-[0.75rem] text-[#5A6775]">
                   Source: State Bank of Pakistan (SBP) Monetary Policy Committee releases.
                 </p>
               </section>
             </div>
 
-            <section className="bg-white border border-[#E0DDD5] overflow-hidden">
-              <div className="px-6 py-4 border-b border-[#E0DDD5] flex flex-wrap items-center justify-between gap-3">
-                <h3 className="font-serif text-[1.15rem] font-semibold text-[#0B1F33]">
+            <section className="bg-white border border-[#E2E5E1] overflow-hidden">
+              <div className="px-6 py-4 border-b border-[#E2E5E1] flex flex-wrap items-center justify-between gap-3">
+                <h3 className="font-serif text-[1.15rem] font-semibold text-[#111C24]">
                   Reference Macroeconomic Series
                 </h3>
                 <button
                   type="button"
                   onClick={handleExportMacro}
-                  className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-[#0B1F33] hover:text-[#0D736B]"
+                  className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-[#111C24] hover:text-[#0E5A52]"
                 >
                   <Download className="w-3.5 h-3.5" />
                   Download CSV
@@ -250,7 +250,7 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-[0.84375rem] tabular-nums">
                   <thead>
-                    <tr className="bg-[#EFEDE7] border-b border-[#C5C0B6] text-[#0B1F33]">
+                    <tr className="bg-[#EEF2F1] border-b border-[#C9CECA] text-[#111C24]">
                       <th className="py-3 px-5 font-semibold">FY</th>
                       <th className="py-3 px-4 font-semibold text-right">GDP Growth</th>
                       <th className="py-3 px-4 font-semibold text-right">CPI Inflation</th>
@@ -261,16 +261,16 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
                       <th className="py-3 px-5 font-semibold">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E0DDD5]">
+                  <tbody className="divide-y divide-[#E2E5E1]">
                     {displayedMacro.map((r) => (
-                      <tr key={r.fy} className="hover:bg-[#F7F6F2]">
-                        <td className="py-3 px-5 font-mono font-semibold text-[#0B1F33]">{r.fy}</td>
+                      <tr key={r.fy} className="hover:bg-[#F5F6F4]">
+                        <td className="py-3 px-5 font-mono font-semibold text-[#111C24]">{r.fy}</td>
                         <td className="py-3 px-4 text-right font-mono">{r.gdpGrowth.toFixed(2)}%</td>
                         <td className="py-3 px-4 text-right font-mono">{r.cpiInflation.toFixed(2)}%</td>
                         <td className="py-3 px-4 text-right font-mono">{r.policyRateEnd.toFixed(2)}%</td>
                         <td className="py-3 px-4 text-right font-mono">${r.remittancesUsdB.toFixed(1)}B</td>
                         <td className="py-3 px-4 text-right font-mono">${r.goodsExportsUsdB.toFixed(1)}B</td>
-                        <td className={`py-3 px-4 text-right font-mono ${r.currentAccountUsdB >= 0 ? 'text-[#0D736B]' : 'text-[#A62626]'}`}>
+                        <td className={`py-3 px-4 text-right font-mono ${r.currentAccountUsdB >= 0 ? 'text-[#0E5A52]' : 'text-[#A62626]'}`}>
                           {r.currentAccountUsdB >= 0 ? '+' : ''}${r.currentAccountUsdB.toFixed(1)}B
                         </td>
                         <td className="py-3 px-5 text-[#5A6775]">{r.dataStatus}</td>
@@ -286,8 +286,8 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
         {/* EXTERNAL & TRADE */}
         {domain === 'external' && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
-            <section className="bg-white border border-[#E0DDD5] p-6 sm:p-7">
-              <h2 className="font-serif text-[1.4rem] font-semibold text-[#0B1F33]">
+            <section className="bg-white border border-[#E2E5E1] p-6 sm:p-7">
+              <h2 className="font-serif text-[1.4rem] font-semibold text-[#111C24]">
                 Workers’ Remittances vs. Goods Exports
               </h2>
               <p className="text-[0.84375rem] text-[#5A6775] mt-1 mb-5">
@@ -299,20 +299,20 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
                     <CartesianGrid stroke={C.grid} strokeDasharray="3 3" vertical={false} />
                     <XAxis dataKey="fy" tick={{ fill: C.slate, fontSize: 11, fontFamily: 'IBM Plex Mono' }} axisLine={{ stroke: C.grid }} tickLine={false} />
                     <YAxis tick={{ fill: C.slate, fontSize: 11, fontFamily: 'IBM Plex Mono' }} axisLine={false} tickLine={false} unit="B" />
-                    <Tooltip contentStyle={{ backgroundColor: '#fff', border: '1px solid #C5C0B6', borderRadius: 0, fontSize: '12px' }} />
+                    <Tooltip contentStyle={{ backgroundColor: '#fff', border: '1px solid #C9CECA', borderRadius: 0, fontSize: '12px' }} />
                     <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }} />
                     <Bar dataKey="remittancesUsdB" name="Remittances ($B)" fill={C.teal} maxBarSize={28} />
                     <Bar dataKey="goodsExportsUsdB" name="Goods Exports ($B)" fill={C.amber} maxBarSize={28} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
-              <p className="mt-4 pt-3 border-t border-[#E0DDD5] text-[0.75rem] text-[#5A6775]">
+              <p className="mt-4 pt-3 border-t border-[#E2E5E1] text-[0.75rem] text-[#5A6775]">
                 Source: SBP External Sector Statistics. FY26 remittances reflect annualized run-rate estimate.
               </p>
             </section>
 
-            <section className="bg-white border border-[#E0DDD5] p-6 sm:p-7">
-              <h2 className="font-serif text-[1.4rem] font-semibold text-[#0B1F33]">
+            <section className="bg-white border border-[#E2E5E1] p-6 sm:p-7">
+              <h2 className="font-serif text-[1.4rem] font-semibold text-[#111C24]">
                 Current Account Balance
               </h2>
               <p className="text-[0.84375rem] text-[#5A6775] mt-1 mb-5">
@@ -324,7 +324,7 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
                     <CartesianGrid stroke={C.grid} strokeDasharray="3 3" vertical={false} />
                     <XAxis dataKey="fy" tick={{ fill: C.slate, fontSize: 11, fontFamily: 'IBM Plex Mono' }} axisLine={{ stroke: C.grid }} tickLine={false} />
                     <YAxis tick={{ fill: C.slate, fontSize: 11, fontFamily: 'IBM Plex Mono' }} axisLine={false} tickLine={false} unit="B" />
-                    <Tooltip contentStyle={{ backgroundColor: '#fff', border: '1px solid #C5C0B6', borderRadius: 0, fontSize: '12px' }} />
+                    <Tooltip contentStyle={{ backgroundColor: '#fff', border: '1px solid #C9CECA', borderRadius: 0, fontSize: '12px' }} />
                     <ReferenceLine y={0} stroke={C.navy} strokeWidth={1.2} />
                     <Bar dataKey="currentAccountUsdB" name="Current Account ($B)" maxBarSize={36}>
                       {displayedMacro.map((entry) => (
@@ -334,7 +334,7 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
                   </BarChart>
                 </ResponsiveContainer>
               </div>
-              <p className="mt-4 pt-3 border-t border-[#E0DDD5] text-[0.75rem] text-[#5A6775]">
+              <p className="mt-4 pt-3 border-t border-[#E2E5E1] text-[0.75rem] text-[#5A6775]">
                 Source: SBP Balance of Payments. Positive FY25 figure marks first full-year surplus in over a decade.
               </p>
             </section>
@@ -345,10 +345,10 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
         {domain === 'fiscal' && (
           <div className="space-y-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
-              <section className="bg-white border border-[#E0DDD5] p-6 sm:p-7">
+              <section className="bg-white border border-[#E2E5E1] p-6 sm:p-7">
                 <div className="flex items-start justify-between gap-4 mb-5">
                   <div>
-                    <h2 className="font-serif text-[1.4rem] font-semibold text-[#0B1F33]">
+                    <h2 className="font-serif text-[1.4rem] font-semibold text-[#111C24]">
                       Sindh Revenue Board (SRB) Collection
                     </h2>
                     <p className="text-[0.84375rem] text-[#5A6775] mt-1">
@@ -358,7 +358,7 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
                   <button
                     type="button"
                     onClick={handleExportSrb}
-                    className="inline-flex items-center gap-1.5 text-[0.78125rem] font-medium text-[#0B1F33] hover:text-[#0D736B] shrink-0"
+                    className="inline-flex items-center gap-1.5 text-[0.78125rem] font-medium text-[#111C24] hover:text-[#0E5A52] shrink-0"
                   >
                     <Download className="w-3.5 h-3.5" />
                     CSV
@@ -373,20 +373,20 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
                       <YAxis tick={{ fill: C.slate, fontSize: 12, fontFamily: 'IBM Plex Mono' }} axisLine={false} tickLine={false} />
                       <Tooltip
                         formatter={(val: unknown) => [`Rs ${Number(val).toFixed(1)}B`, 'SRB Revenue']}
-                        contentStyle={{ backgroundColor: '#fff', border: '1px solid #C5C0B6', borderRadius: 0, fontSize: '12px' }}
+                        contentStyle={{ backgroundColor: '#fff', border: '1px solid #C9CECA', borderRadius: 0, fontSize: '12px' }}
                       />
                       <Bar dataKey="srbCollectionPkrB" fill={C.teal} maxBarSize={56} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
-                <p className="mt-4 pt-3 border-t border-[#E0DDD5] text-[0.75rem] text-[#5A6775]">
+                <p className="mt-4 pt-3 border-t border-[#E2E5E1] text-[0.75rem] text-[#5A6775]">
                   Source: Sindh Revenue Board (SRB). FY25 collection accounted for 46.4% of Pakistan’s provincial services sales tax pool.
                 </p>
               </section>
 
-              <section className="bg-white border border-[#E0DDD5] p-6 sm:p-7 flex flex-col justify-between">
+              <section className="bg-white border border-[#E2E5E1] p-6 sm:p-7 flex flex-col justify-between">
                 <div>
-                  <h2 className="font-serif text-[1.4rem] font-semibold text-[#0B1F33]">
+                  <h2 className="font-serif text-[1.4rem] font-semibold text-[#111C24]">
                     Sindh Budget Receipts Mix (FY2025–26)
                   </h2>
                   <p className="text-[0.84375rem] text-[#5A6775] mt-1">
@@ -397,12 +397,12 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
                     {SINDH_BUDGET_FY26.map((item, idx) => (
                       <div key={item.category}>
                         <div className="flex items-baseline justify-between gap-4 text-[0.875rem] mb-1.5">
-                          <span className="font-medium text-[#0B1F33]">{item.category}</span>
+                          <span className="font-medium text-[#111C24]">{item.category}</span>
                           <span className="font-mono text-[#334354] tabular-nums shrink-0">
                             Rs {item.amountPkrB.toLocaleString()}B ({item.sharePct.toFixed(1)}%)
                           </span>
                         </div>
-                        <div className="h-3 w-full bg-[#EFEDE7] overflow-hidden">
+                        <div className="h-3 w-full bg-[#EEF2F1] overflow-hidden">
                           <div
                             className="h-full"
                             style={{
@@ -415,7 +415,7 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
                     ))}
                   </div>
                 </div>
-                <p className="mt-6 pt-3 border-t border-[#E0DDD5] text-[0.75rem] text-[#5A6775]">
+                <p className="mt-6 pt-3 border-t border-[#E2E5E1] text-[0.75rem] text-[#5A6775]">
                   Source: Sindh Finance Department Budget Highlights FY2025–26.
                 </p>
               </section>
@@ -426,8 +426,8 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
         {/* STRUCTURE & LITERACY */}
         {domain === 'structure' && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
-            <section className="bg-white border border-[#E0DDD5] p-6 sm:p-7">
-              <h2 className="font-serif text-[1.4rem] font-semibold text-[#0B1F33]">
+            <section className="bg-white border border-[#E2E5E1] p-6 sm:p-7">
+              <h2 className="font-serif text-[1.4rem] font-semibold text-[#111C24]">
                 Sindh’s Share of National Output
               </h2>
               <p className="text-[0.84375rem] text-[#5A6775] mt-1 mb-5">
@@ -444,19 +444,19 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
                         const row = props?.payload;
                         return row ? [`${row.sindhNationalShareLow}%–${row.sindhNationalShareHigh}%`, 'National Share'] : '';
                       }}
-                      contentStyle={{ backgroundColor: '#fff', border: '1px solid #C5C0B6', borderRadius: 0, fontSize: '12px' }}
+                      contentStyle={{ backgroundColor: '#fff', border: '1px solid #C9CECA', borderRadius: 0, fontSize: '12px' }}
                     />
                     <Bar dataKey="midpointPct" fill={C.navy} barSize={26} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
-              <p className="mt-4 pt-3 border-t border-[#E0DDD5] text-[0.75rem] text-[#5A6775]">
+              <p className="mt-4 pt-3 border-t border-[#E2E5E1] text-[0.75rem] text-[#5A6775]">
                 Note: Official annual provincial GDP accounts are not published; ranges represent established planning benchmarks.
               </p>
             </section>
 
-            <section className="bg-white border border-[#E0DDD5] p-6 sm:p-7">
-              <h2 className="font-serif text-[1.4rem] font-semibold text-[#0B1F33]">
+            <section className="bg-white border border-[#E2E5E1] p-6 sm:p-7">
+              <h2 className="font-serif text-[1.4rem] font-semibold text-[#111C24]">
                 Sindh Literacy Divide (Age 10+)
               </h2>
               <p className="text-[0.84375rem] text-[#5A6775] mt-1 mb-5">
@@ -470,7 +470,7 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
                     <YAxis dataKey="segment" type="category" width={125} tick={{ fill: C.navy, fontSize: 12 }} axisLine={false} tickLine={false} />
                     <Tooltip
                       formatter={(val: unknown) => [`${Number(val).toFixed(1)}%`, 'Literacy Rate']}
-                      contentStyle={{ backgroundColor: '#fff', border: '1px solid #C5C0B6', borderRadius: 0, fontSize: '12px' }}
+                      contentStyle={{ backgroundColor: '#fff', border: '1px solid #C9CECA', borderRadius: 0, fontSize: '12px' }}
                     />
                     <Bar dataKey="ratePct" barSize={24}>
                       {SINDH_LITERACY_METRICS.map((entry) => (
@@ -483,7 +483,7 @@ export default function IndicatorsDashboard({ macroSeries, srbSeries }: Indicato
                   </BarChart>
                 </ResponsiveContainer>
               </div>
-              <p className="mt-4 pt-3 border-t border-[#E0DDD5] text-[0.75rem] text-[#5A6775]">
+              <p className="mt-4 pt-3 border-t border-[#E2E5E1] text-[0.75rem] text-[#5A6775]">
                 Sources: PBS 7th Population &amp; Housing Census (2023) &amp; PSLM / HIES series.
               </p>
             </section>
