@@ -1,0 +1,6 @@
+{
+  "name": "Sindh Economic Policy Institute",
+  "description": "Independent economic and growth policy think tank publishing research, policy briefs, interactive macroeconomic data, and actionable recommendations for Pakistan with a focus on Sindh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
