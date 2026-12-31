@@ -22,14 +22,14 @@ export function loadStore(): InstituteStore {
     const publications = isLegacy
       ? parsed.publications.map((p) => ({
           ...p,
-          refCode: p.refCode.replace(/^SEPI-/, 'SEPRI-'),
+          refCode: typeof p.refCode === 'string' ? p.refCode.replace(/^SEPI-/, 'SEPRI-') : '',
         }))
       : parsed.publications;
     const events = Array.isArray(parsed.events)
       ? isLegacy
         ? parsed.events.map((e) => ({
             ...e,
-            location: e.location.replace(/\bSEPI\b/g, 'SEPRI'),
+            location: typeof e.location === 'string' ? e.location.replace(/\bSEPI\b/g, 'SEPRI') : '',
           }))
         : parsed.events
       : INITIAL_STORE.events;
